@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les Gardiens de l'Oasis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <section id="menu" class="screen">
+      <div class="hero-card">
+        <div class="menu-mark"><img src="assets/guardian-emblem.jpg" alt="Embleme du Gardien"></div>
+        <p class="eyebrow">STEERING BEHAVIORS · GDC 1999</p>
+        <h1>Les Gardiens<br><span>de l'Oasis</span></h1>
+        <p>Protège les créatures, récolte l'énergie et atteins le portail avant que l'oasis ne s'éteigne.</p>
+        <div class="difficulty"><button data-difficulty="easy">EXPLORATION</button><button class="selected" data-difficulty="normal">ÉQUILIBRE</button><button data-difficulty="hard">TEMPÊTE</button></div>
+        <button id="play-button" class="primary">JOUER</button>
+        <p class="hint">WASD / ZQSD · Souris · ESPACE impulsion · P pause · D debug · R recommencer</p>
+      </div>
+    </section>
+    <div id="hud" class="hidden">
+      <div class="brand">✦ GARDIENS <span>OASIS//11</span></div>
+      <div class="meters"><div><label>ÉNERGIE</label><progress id="energy-bar" max="100" value="100"></progress></div><div><label>SANTÉ</label><progress id="health-bar" max="100" value="100"></progress></div><div><label>PROTECTION</label><progress id="oasis-bar" max="100" value="100"></progress></div></div>
+      <div class="stats"><span>NIVEAU <b id="level-count">1/8</b></span><span>CRISTAUX <b id="crystal-count">0</b></span><span>CRÉATURES <b id="creature-count">0</b></span><span>GÉN. <b id="generation-count">1</b></span><span>SCORE <b id="score-count">0</b></span></div>
+      <div id="objective"></div>
+    </div>
+    <div id="pause-screen" class="overlay hidden"><div class="overlay-card"><span class="overlay-kicker">SYSTÈME EN ATTENTE</span><h2>PAUSE</h2><p>Appuie sur P pour reprendre</p><button id="quit-button" class="primary">QUITTER LA PARTIE</button></div></div>
+    <div id="result-screen" class="overlay hidden"><div class="overlay-card"><div class="result-art"></div><span class="overlay-kicker">RAPPORT DE MISSION</span><h2 id="result-title"></h2><p id="result-text"></p><button id="restart-button" class="primary">RECOMMENCER</button></div></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+  <script src="config.js"></script><script src="vehicle.js"></script><script src="dna.js"></script><script src="neuralNetwork.js"></script><script src="path.js"></script><script src="obstacle.js"></script><script src="crystal.js"></script><script src="seed.js"></script><script src="portal.js"></script><script src="creature.js"></script><script src="predator.js"></script><script src="projectile.js"></script><script src="population.js"></script><script src="guardian.js"></script><script src="game.js"></script><script src="sketch.js"></script>
+  <script>new MutationObserver(function(){const title=document.getElementById('result-title');const screen=document.getElementById('result-screen');if(title&&screen)screen.dataset.result=title.textContent==='OASIS SAUVÉE'?'win':'lose';}).observe(document.getElementById('result-title'),{childList:true});</script>
+</body>
+</html>

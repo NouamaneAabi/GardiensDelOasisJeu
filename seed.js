@@ -1,0 +1,1 @@
+class Seed extends Vehicle{constructor(x,y){super(x,y,0,0);this.r=11;this.delivered=false}show(){if(this.delivered)return;push();translate(this.pos.x,this.pos.y);rotate(-.4);fill('#ffd76a');stroke('#fff1a8');ellipse(0,0,16,28);pop()}}

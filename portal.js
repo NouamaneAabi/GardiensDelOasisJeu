@@ -1,0 +1,1 @@
+class Portal extends Vehicle{constructor(x,y){super(x,y,0,0);this.r=48;this.t=0}show(){push();this.t+=.02;translate(this.pos.x,this.pos.y);noFill();stroke('#ffd76a');strokeWeight(5);circle(0,0,this.r*2+sin(this.t)*7);stroke('#45f2ff');strokeWeight(2);circle(0,0,this.r*1.45);fill('#45f2ff22');noStroke();circle(0,0,this.r*1.1);pop()}}

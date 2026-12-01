@@ -1,0 +1,1 @@
+const OASIS_CONFIG={world:{w:1400,h:820},difficulty:{easy:{predators:1,crystals:7,creatures:4},normal:{predators:2,crystals:9,creatures:6},hard:{predators:3,crystals:12,creatures:8}},colors:{bg:'#061225',cyan:'#45f2ff',violet:'#b58cff',gold:'#ffd76a',red:'#ff5575',blue:'#5db8ff'}};
